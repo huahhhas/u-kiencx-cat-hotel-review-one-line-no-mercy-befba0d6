@@ -8,6 +8,12 @@ import os
 
 REVIEW = "Two stars: the bed is divine, the buffet is one flavour, and the staff keeps climbing in for cuddles and calling it turndown service."
 
+# The competition gate: entry.txt must be UTF-8 text of 1 to 159 characters,
+# a single line, not only white space. Fail loudly instead of entering
+# an invalid line.
+if not 1 <= len(REVIEW) <= 159 or REVIEW.strip() == "" or "\n" in REVIEW:
+    raise SystemExit(f"invalid review: {len(REVIEW)} chars")
+
 def main():
     print(REVIEW)
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "output")
